@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebration Cake House - Special Menu</title>
+<style>
+    body { margin:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#fdf5e6; color: #4a2c2a; scroll-behavior: smooth; }
+    
+    header { background:#b30000; color:white; padding:15px; text-align: center; border-bottom: 5px solid #ffd700; position: sticky; top: 0; z-index: 1000; }
+    .logo { font-size:28px; font-weight:bold; letter-spacing: 1px; }
+    
+    .hero { height:300px; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("cake3.jpeg"); background-size:cover; background-position: center; display:flex; flex-direction:column; justify-content:center; align-items: center; color:white; text-align: center; }
+    .hero h1 { font-size:45px; margin:0; font-family: 'Georgia', serif; }
+    .hero p { font-size:22px; color:#ffd700; margin-top: 10px; }
+
+    .section-title { text-align:center; font-size:32px; color:#b30000; margin:40px 0; font-weight: bold; position: relative; }
+    .section-title::after { content: ''; display: block; width: 100px; height: 3px; background: #b30000; margin: 10px auto; }
+
+    .container { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; padding:20px; max-width: 1300px; margin: auto; }
+    
+    .card { background:white; border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.1); transition: 0.3s ease; border: 1px solid #eee; cursor: pointer; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.2); border-color: #b30000; }
+    .card img { width:100%; height:200px; object-fit:cover; display: block; }
+    .card h3 { text-align:center; margin:15px 5px; font-size: 16px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+    .price-tag { background:#b30000; color:white; text-align:center; padding:10px; font-weight:bold; font-size: 18px; }
+    .select-hint { text-align: center; font-size: 12px; color: #888; padding-bottom: 10px; }
+
+    .order-section { background:#b30000; padding:60px 20px; margin-top: 50px; }
+    .order-box { background:white; max-width:550px; margin:auto; padding:35px; border-radius:20px; box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+    .order-box h2 { text-align:center; color:#b30000; margin-bottom: 25px; font-size: 28px; }
+    .order-box input, .order-box select, .order-box textarea { width:100%; padding:14px; margin-bottom:15px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; box-sizing: border-box; }
+    
+    .btn-wa { background:#25d366; color:white; border:none; padding:18px; width:100%; font-size:20px; font-weight:bold; border-radius: 10px; cursor:pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-wa:hover { background: #1ebd5b; transform: scale(1.02); }
+
+    footer { background:#1a1a1a; color:white; text-align:center; padding:40px 20px; line-height: 1.8; }
+    .footer-highlight { color: #ffd700; font-size: 20px; font-weight: bold; }
+
+    @media (max-width: 600px) { .hero h1 { font-size: 30px; } .container { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; } .card img { height: 150px; } .card h3 { font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🎂 Celebration Cake House</div>
+</header>
+
+<div class="hero">
+    <h1>Special Cake Menu</h1>
+    <p>Premium Quality • Freshly Baked</p>
+</div>
+
+<h2 class="section-title" id="menu">Select Your Favorite</h2>
+
+<div class="container" id="cakeContainer"></div>
+
+<div class="order-section" id="order">
+    <div class="order-box">
+        <h2>Order on WhatsApp</h2>
+        <input type="text" id="custName" placeholder="Your Full Name">
+        <input type="text" id="custPhone" placeholder="Mobile Number">
+        <textarea id="custAddress" placeholder="Full Delivery Address" rows="3"></textarea>
+        <select id="cakeType">
+            <option value="" disabled selected>-- Choose Your Cake --</option>
+        </select>
+        <input type="text" id="custWeight" placeholder="Weight (e.g. 500gm, 1kg)">
+        <button class="btn-wa" onclick="placeOrder()">Send Order via WhatsApp</button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-highlight">Celebration Cake House</div>
+    📍 Ghat Road Doriganj (Utsav ke niche)<br>
+    📞 Contact: 9097903102<br>
+    <small>© 2026 Freshly Baked in 2-3 Hours</small>
+</footer>
+
+<script>
+// Yahan maine ab har jagah .jpeg kar diya hai aapki images ke hisaab se
+const chocolateCakes = [
+    { name: "Beautiful Red Velvet", price: "₹350", img: "cake17.jpeg" },
+    { name: "Classic Black Forest", price: "₹350", img: "classic black forest.jpeg" },
+    { name: "Black Forest Cake", price: "₹450", img: "cake18.jpeg" },
+    { name: "Designer Birthday Glaze", price: "₹400", img: "cake16.jpeg" },
+    { name: "Pineapple New Year Special Cake", price: "₹350", img: "cake15.jpeg" },
+    { name: "Dreamy Wedding Cake", price: "₹400", img: "cake14.jpeg" },
+    { name: "Black Forest Cake", price: "₹350", img: "cake13.jpeg" },
+    { name: "Panda Chocolate Cake", price: "₹350", img: "cake12.jpeg" },
+    { name: "Silky Smooth Fresh Black Forest Cake", price: "₹420", img: "cake11.jpeg" },
+    { name: "Fancy Chocolate Cake", price: "₹380", img: "cake10.jpeg" },
+    {name: " Two Tier Black Forest Fresh Cream Cake", price: "550",img: "Two Tier black forest fresh cream.jpeg"},
+    {name: " Eggless Dark Dutch Truffle Cake",price:"320",img: "Eggless Dark dutch truffle.jpeg"},
+    {name: " chocolate Rose Cake",price: "280",img:"chocolate rose.jpeg"},
+    {name: "Velvety Chocolate Truffle Cake",price:"430",img:"velvety chocolate truffle.jpeg"},
+    {name: "Dual Delight Chocolate Cake",price: "380",img:"cake9.jpeg"},
+    {name: "Cream Drop Chocolate Cake", price:"400", img: "creamy.jpeg"},
+    {name: "Dairy Milk", price: "40",img: "dairymilk.jpeg"},
+    {name: " Decoration iteam", price: "50", img: "decoration1.jpg"},
+    {name: " candle", price: "60", img: "candle.jpeg"},
+    {name: " Balloons", price: "50", img: "balloons.jpeg"},
+    { name: "Balloons", price: "70", img: "balloons2.jpeg"},
+    {name: " Kitkat", price: "60", img: "kitkat.jpeg"},
+    {name: "kitkat & Dairy Milk", price:"120", img: "kitkat2.jpeg"},
+    { name: "One Year Candle", price:"15", img: "1.jpeg"},
+    { name: "Three Year Candle", price:"15", img: "3jpeg.jpg"},
+    {name:" Candles", price:"15", img: "4.jpeg"},
+    { name: "Dairy Mikl Silk", price: "120",img: "silk,jpeg.jpg"},
+    { name: "Dairy Milk Silk Bubbly",price:"150",img: "silkbubbly.webp"},
+    { name:" Two Tier Black Forest", price: "580",img: "cake1.jpeg"},
+    {name:" Two Tier Creamy Black Forest Cake", price: "620",img: "cake2.jpeg"},
+    {name:" Eggless Two Tier Black forest Cake", price: "630",img: "cake1.jpeg"},
+     {name:" White Forest Cake", price: "480",img: "cake3.jpeg"},
+    { name:" Strawberry Cake", price: "530",img: "cake4.jpeg"},
+    {name:" Strawberry Doll Cake", price: "640",img: "cake5.jpeg"},
+    {name:" Chocolate Doll Cake", price: "660",img: " cake6.jpeg"},
+    {name:"Two Tier Valina Cake", price: "530",img:"cake7.jpeg"},
+    {name: "Chocolate Cake", price:"520",img: "cake8.jpeg",}
+   
+   
+];
+
+const container = document.getElementById('cakeContainer');
+const selector = document.getElementById('cakeType');
+
+function selectCake(cakeName) {
+    selector.value = cakeName;
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("custName").focus(); 
+}
+
+// Displaying only your 10 images
+chocolateCakes.forEach((cake, index) => {
+    container.innerHTML += `
+        <div class="card" onclick="selectCake('${cake.name}')">
+            <img src="${cake.img}" alt="${cake.name}" onerror="this.src='https://via.placeholder.com/200?text=Image+Not+Found'" loading="lazy">
+            <h3>${index + 1}. ${cake.name}</h3>
+            <div class="price-tag">${cake.price}</div>
+            <div class="select-hint">Click to Select</div>
+        </div>
+    `;
+    let opt = document.createElement("option");
+    opt.value = cake.name;
+    opt.text = `${index+1}. ${cake.name} (${cake.price})`;
+    selector.add(opt);
+});
+
+function placeOrder(){
+    const n = document.getElementById("custName").value.trim();
+    const p = document.getElementById("custPhone").value.trim();
+    const a = document.getElementById("custAddress").value.trim();
+    const c = document.getElementById("cakeType").value;
+    const w = document.getElementById("custWeight").value.trim() || "Not Specified";
+
+    if(!n || !p || !c) { 
+        alert("Please enter Name, Phone and Select a Cake!"); 
+        return; 
+    }
+
+    const message = `*NEW CAKE ORDER*%0A----------------------%0A*Name:* ${n}%0A*Phone:* ${p}%0A*Address:* ${a}%0A*Cake:* ${c}%0A*Weight:* ${w}%0A----------------------%0ASent from Website`;
+    window.open(`https://wa.me/919097903102?text=${message}`, '_blank');
+}
+</script>
+</body>
+</html>
