@@ -63,8 +63,14 @@
         <textarea id="custAddress" placeholder="Full Delivery Address" rows="3"></textarea>
         <select id="cakeType">
             <option value="" disabled selected>-- Choose Your Cake --</option>
+            <option value="Custom Design"> My Own Design(Custom Design)</option>option):
         </select>
-        <input type="text" id="custWeight" placeholder="Weight (e.g. 500gm, 1kg)">
+        <input type="text" id="custWeight" placeholder="Weight (e.g. 1 pound, 2 pound)">
+        <label style="font-size: 14px; color: #b30000; font-weight: bold;">
+        Upload Your Design (Optional):
+    </label>
+    
+    <input type="file" id="custImage" accept="image/*" style="padding: 5px;">
         <button class="btn-wa" onclick="placeOrder()">Send Order via WhatsApp</button>
     </div>
 </div>
@@ -150,14 +156,22 @@ function placeOrder(){
     const p = document.getElementById("custPhone").value.trim();
     const a = document.getElementById("custAddress").value.trim();
     const c = document.getElementById("cakeType").value;
-    const w = document.getElementById("custWeight").value.trim() || "Not Specified";
-
+    const w = document.getElementById("custWeight").value.trim();
+    const imgfile = document.getElementById("custImgage").files[0]
+    
     if(!n || !p || !c) { 
         alert("Please enter Name, Phone and Select a Cake!"); 
         return; 
     }
+    let customMsg="";
+    if(imgFile) {
+        customMsg ="%0A*Note:* Customer will attch the design photo on WhatsApp separately.";
+    }
 
     const message = `*NEW CAKE ORDER*%0A----------------------%0A*Name:* ${n}%0A*Phone:* ${p}%0A*Address:* ${a}%0A*Cake:* ${c}%0A*Weight:* ${w}%0A----------------------%0ASent from Website`;
+   if(imgFile) {
+       alert("Order message ready! After WhatsApp opens, please attach your selected photo manually to send it to us.");
+   }
     window.open(`https://wa.me/919097903102?text=${message}`, '_blank');
 }
 </script>
