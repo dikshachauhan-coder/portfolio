@@ -34,14 +34,6 @@
     .btn-wa { background:#25d366; color:white; border:none; padding:18px; width:100%; font-size:20px; font-weight:bold; border-radius: 10px; cursor:pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .btn-wa:hover { background: #1ebd5b; transform: scale(1.02); }
 
-    /* Tracking Section New CSS */
-    .tracking-container { padding: 50px 20px; background: #fdf5e6; text-align: center; }
-    .tracking-card { background: white; max-width: 500px; margin: auto; padding: 30px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border: 2px dashed #b30000; }
-    .tracking-card h3 { color: #b30000; margin-bottom: 10px; font-size: 24px; }
-    .track-btn { display: inline-block; background: #b30000; color: white; padding: 15px 30px; text-decoration: none; border-radius: 10px; font-weight: bold; margin: 20px 0; transition: 0.3s; box-shadow: 0 4px 10px rgba(179,0,0,0.3); }
-    .track-btn:hover { background: #e60000; transform: translateY(-3px); }
-    .tracking-note { font-size: 14px; color: #777; font-style: italic; }
-
     footer { background:#1a1a1a; color:white; text-align:center; padding:40px 20px; line-height: 1.8; }
     .footer-highlight { color: #ffd700; font-size: 20px; font-weight: bold; }
 
@@ -71,24 +63,18 @@
         <textarea id="custAddress" placeholder="Full Delivery Address" rows="3"></textarea>
         <select id="cakeType">
             <option value="" disabled selected>-- Choose Your Cake --</option>
+            <option value="Custom Design">My Own Design (Custom Design)</option>
         </select>
-        <input type="text" id="custWeight" placeholder="Weight (e.g. 500gm, 1kg)">
+        <input type="text" id="custWeight" placeholder="Weight (e.g. 1 pound, 2 pound)">
+        
+        <label style="font-size: 14px; color: #b30000; font-weight: bold; display: block; margin-bottom: 5px;">
+            Upload Your Design (Optional):
+        </label>
+        <input type="file" id="custImage" accept="image/*">
+        
         <button class="btn-wa" onclick="placeOrder()">Send Order via WhatsApp</button>
     </div>
 </div>
-
-<section class="tracking-container">
-    <div class="tracking-card">
-        <h3>🚚 Order Track Karein</h3>
-        <p>Apne order ka status (Preparing/Out for Delivery) dekhne ke liye niche button par click karein.</p>
-        
-        <a href="APKA_GOOGLE_SHEET_LINK_YAHAN_DALEIN" target="_blank" class="track-btn">
-            Track My Order Status
-        </a>
-        
-        <p class="tracking-note">*Live updates ke liye humein WhatsApp par message karein.</p>
-    </div>
-</section>
 
 <footer>
     <div class="footer-highlight">Celebration Cake House</div>
@@ -99,27 +85,49 @@
 
 <script>
 const chocolateCakes = [
-    { name: "Beautiful Red Velvet", price: "₹480", img: "cake17.jpeg" },
-    { name: "Classic Black Forest", price: "₹350", img: "cake1.jpeg" },
-    { name: "Two-Tier Chocolate Special", price: "₹850", img: "cake18.jpeg" },
-    { name: "Designer Birthday Glaze", price: "₹500", img: "cake16.jpeg" },
-    { name: "Duel Delight Chocolate", price: "₹550", img: "cake15.jpeg" },
-    { name: "Pineapple New Year Special", price: "₹400", img: "cake14.jpeg" },
-    { name: "Premium Black Forest (Box Edition)", price: "₹450", img: "cake13.jpeg" },
-    { name: "Home Style Choco Forest", price: "₹420", img: "cake12.jpeg" },
-    { name: "Pari Bakers Chocolate Silk", price: "₹520", img: "cake11.jpeg" },
-    { name: "Sprinkles Loaded NY Cake", price: "₹580", img: "cake10.jpeg" }
+    { name: "Beautiful Red Velvet", price: "₹350", img: "cake17.jpeg" },
+    { name: "Classic Black Forest", price: "₹350", img: "classic black forest.jpeg" },
+    { name: "Black Forest Cake", price: "₹450", img: "cake18.jpeg" },
+    { name: "Designer Birthday Glaze", price: "₹400", img: "cake16.jpeg" },
+    { name: "Pineapple New Year Special Cake", price: "₹350", img: "cake15.jpeg" },
+    { name: "Dreamy Wedding Cake", price: "₹400", img: "cake14.jpeg" },
+    { name: "Black Forest Cake", price: "₹350", img: "cake13.jpeg" },
+    { name: "Panda Chocolate Cake", price: "₹350", img: "cake12.jpeg" },
+    { name: "Silky Smooth Fresh Black Forest Cake", price: "₹420", img: "cake11.jpeg" },
+    { name: "Fancy Chocolate Cake", price: "₹380", img: "cake10.jpeg" },
+    { name: "Two Tier Black Forest Fresh Cream Cake", price: "₹550", img: "Two Tier black forest fresh cream.jpeg"},
+    { name: "Eggless Dark Dutch Truffle Cake", price: "₹320", img: "Eggless Dark dutch truffle.jpeg"},
+    { name: "Chocolate Rose Cake", price: "₹280", img: "chocolate rose.jpeg"},
+    { name: "Velvety Chocolate Truffle Cake", price: "₹430", img: "velvety chocolate truffle.jpeg"},
+    { name: "Dual Delight Chocolate Cake", price: "₹380", img: "cake9.jpeg"},
+    { name: "Cream Drop Chocolate Cake", price: "₹400", img: "creamy.jpeg"},
+    { name: "Dairy Milk", price: "₹40", img: "dairymilk.jpeg"},
+    { name: "Decoration Item", price: "₹50", img: "decoration1.jpg"},
+    { name: "Candle", price: "₹60", img: "candle.jpeg"},
+    { name: "Balloons", price: "₹50", img: "balloons.jpeg"},
+    { name: "Balloons Special", price: "₹70", img: "balloons2.jpeg"},
+    { name: "Kitkat", price: "₹60", img: "kitkat.jpeg"},
+    { name: "Kitkat & Dairy Milk", price: "₹120", img: "kitkat2.jpeg"},
+    { name: "One Year Candle", price: "₹15", img: "1.jpeg"},
+    { name: "Three Year Candle", price: "₹15", img: "3jpeg.jpg"},
+    { name: "Candles Set", price: "₹15", img: "4.jpeg"},
+    { name: "Dairy Milk Silk", price: "₹120", img: "silk,jpeg.jpg"},
+    { name: "Dairy Milk Silk Bubbly", price: "₹150", img: "silkbubbly.webp"},
+    { name: "Two Tier Black Forest", price: "₹580", img: "cake1.jpeg"},
+    { name: "Two Tier Creamy Black Forest Cake", price: "₹620", img: "cake2.jpeg"},
+    { name: "Eggless Two Tier Black forest Cake", price: "₹630", img: "cake1.jpeg"},
+    { name: "White Forest Cake", price: "₹480", img: "cake3.jpeg"},
+    { name: "Strawberry Cake", price: "₹530", img: "cake4.jpeg"},
+    { name: "Strawberry Doll Cake", price: "₹640", img: "cake5.jpeg"},
+    { name: "Chocolate Doll Cake", price: "₹660", img: "cake6.jpeg"},
+    { name: "Two Tier Vanilla Cake", price: "₹530", img: "cake7.jpeg"},
+    { name: "Chocolate Cake", price: "₹520", img: "cake8.jpeg"}
 ];
 
 const container = document.getElementById('cakeContainer');
 const selector = document.getElementById('cakeType');
 
-function selectCake(cakeName) {
-    selector.value = cakeName;
-    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
-    document.getElementById("custName").focus(); 
-}
-
+// Display cakes and add options to dropdown
 chocolateCakes.forEach((cake, index) => {
     container.innerHTML += `
         <div class="card" onclick="selectCake('${cake.name}')">
@@ -135,19 +143,36 @@ chocolateCakes.forEach((cake, index) => {
     selector.add(opt);
 });
 
+function selectCake(cakeName) {
+    selector.value = cakeName;
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("custName").focus(); 
+}
+
 function placeOrder(){
     const n = document.getElementById("custName").value.trim();
     const p = document.getElementById("custPhone").value.trim();
     const a = document.getElementById("custAddress").value.trim();
     const c = document.getElementById("cakeType").value;
-    const w = document.getElementById("custWeight").value.trim() || "Not Specified";
-
+    const w = document.getElementById("custWeight").value.trim();
+    const imgFile = document.getElementById("custImage").files[0];
+    
     if(!n || !p || !c) { 
-        alert("Please enter Name, Phone and Select a Cake!"); 
+        alert("कृपया अपना नाम, नंबर और केक सिलेक्ट करें!"); 
         return; 
     }
 
-    const message = `*NEW CAKE ORDER*%0A----------------------%0A*Name:* ${n}%0A*Phone:* ${p}%0A*Address:* ${a}%0A*Cake:* ${c}%0A*Weight:* ${w}%0A----------------------%0ASent from Website`;
+    let customNote = "";
+    if(imgFile) {
+        customNote = "%0A%0A*Note:* Customer has a design photo to share.";
+    }
+
+    const message = `*🎂 NEW CAKE ORDER 🎂*%0A--------------------------%0A*👤 Name:* ${n}%0A*📞 Phone:* ${p}%0A*📍 Address:* ${a}%0A*🍰 Cake:* ${c}%0A*⚖️ Weight:* ${w}${customNote}%0A--------------------------%0ASent from Website`;
+
+    if(imgFile) {
+        alert("Order details तैयार हैं! WhatsApp खुलने के बाद कृपया अपनी फोटो अलग से अटैच करके भेजें।");
+    }
+    
     window.open(`https://wa.me/919097903102?text=${message}`, '_blank');
 }
 </script>
